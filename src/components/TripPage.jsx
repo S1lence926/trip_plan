@@ -22,28 +22,21 @@ export default function TripPage() {
 
   const { country: cca3, start, end, daily } = parsed;
 
-  const [countries, setCountries] = useState([]);
-  const [countriesReady, setCountriesReady] = useState(false);
   const [country, setCountry] = useState(null);
   const [trip, setTrip] = useState(null);
   const [tripError, setTripError] = useState(null);
 
-  // загрузка справочника стран — один раз
+  // одна загрузка: страны (кешируются в модуле) → данные поездки
   useEffect(() => {
-    loadCountries().then(setCountries).then(() => setCountriesReady(true)).catch(() => setCountriesReady(true));
-  }, []);
-
-  // загрузка данных поездки — когда страны готовы
-  useEffect(() => {
-    if (!countriesReady) return;
     let cancelled = false;
     (async () => {
       try {
-        const d = tripDates(start, end);
+        const countries = await loadCountries();
+        if (cancelled) return;
         const c = countries.find((x) => x.cca3 === cca3);
         if (!c) throw new Error('Страна не найдена в справочнике');
         setCountry(c);
-        const data = await loadTrip(c, d);
+        const data = await loadTrip(c, tripDates(start, end));
         if (!cancelled) setTrip(data);
       } catch (e) {
         if (!cancelled) setTripError(e.message);
@@ -52,7 +45,7 @@ export default function TripPage() {
     return () => {
       cancelled = true;
     };
-  }, [cca3, start, end, countriesReady]);
+  }, [cca3, start, end]);
 
   if (!country || !trip) {
     return (
@@ -81,7 +74,7 @@ export default function TripPage() {
   // маршрут по суле из Казахстана
   let path = null;
   try {
-    path = shortestPath(FROM_CCA3, cca3, countries);
+    path = shortestPath(FROM_CCA3, cca3, /* countries */ []);
   } catch (e) {
     path = null;
   }
@@ -139,14 +132,6 @@ export default function TripPage() {
       <div className="card">
         <h2>Маршрут по суше</h2>
         <p>{routeLabel(path)}</p>
-        {path && path.length > 1 && (
-          <div className="muted">
-            {path.map((c3) => {
-              const cn = countries.find((x) => x.cca3 === c3);
-              return cn ? (cn.translations?.rus?.common || cn.name?.common || c3) : c3;
-            }).join(' → ')}
-          </div>
-        )}
       </div>
 
       {/* Погода */}
