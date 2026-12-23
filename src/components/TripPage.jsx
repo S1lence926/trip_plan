@@ -21,7 +21,6 @@ export default function TripPage() {
   if (!parsed) return <NotFound search={search} />;
 
   const { country: cca3, start, end, daily } = parsed;
-  const dates = tripDates(start, end);
 
   const [countries, setCountries] = useState([]);
   const [country, setCountry] = useState(null);
@@ -36,10 +35,11 @@ export default function TripPage() {
     let cancelled = false;
     (async () => {
       try {
+        const d = tripDates(start, end);
         const c = countries.find((x) => x.cca3 === cca3);
         if (!c) throw new Error('Страна не найдена в справочнике');
         setCountry(c);
-        const data = await loadTrip(c, dates);
+        const data = await loadTrip(c, d);
         if (!cancelled) setTrip(data);
       } catch (e) {
         if (!cancelled) setTripError(e.message);
@@ -48,7 +48,7 @@ export default function TripPage() {
     return () => {
       cancelled = true;
     };
-  }, [cca3, dates, countries]);
+  }, [cca3, start, end, countries]);
 
   if (!country || !trip) {
     return (
@@ -69,6 +69,7 @@ export default function TripPage() {
     );
   }
 
+  const dates = tripDates(start, end);
   const code = currencyOf(country);
   const rates = trip.currencies.data ? trip.currencies.data.kzt : null;
   const budget = rates ? tripBudget({ dailyLocal: daily, days: dates.length, code, rates, extraKzt: 0 }) : null;
