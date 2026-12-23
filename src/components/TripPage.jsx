@@ -23,15 +23,19 @@ export default function TripPage() {
   const { country: cca3, start, end, daily } = parsed;
 
   const [countries, setCountries] = useState([]);
+  const [countriesReady, setCountriesReady] = useState(false);
   const [country, setCountry] = useState(null);
   const [trip, setTrip] = useState(null);
   const [tripError, setTripError] = useState(null);
 
+  // загрузка справочника стран — один раз
   useEffect(() => {
-    loadCountries().then(setCountries).catch(() => {});
+    loadCountries().then(setCountries).then(() => setCountriesReady(true)).catch(() => setCountriesReady(true));
   }, []);
 
+  // загрузка данных поездки — когда страны готовы
   useEffect(() => {
+    if (!countriesReady) return;
     let cancelled = false;
     (async () => {
       try {
@@ -48,7 +52,7 @@ export default function TripPage() {
     return () => {
       cancelled = true;
     };
-  }, [cca3, start, end, countries]);
+  }, [cca3, start, end, countriesReady]);
 
   if (!country || !trip) {
     return (
@@ -98,7 +102,6 @@ export default function TripPage() {
     });
   }
 
-  const today = new Date().toISOString().slice(0, 10);
   const holidayList = holidaysInTrip(trip.holidays.data || [], dates);
 
   return (
