@@ -1,0 +1,10 @@
+{
+  "name": { "common": "Italy", "official": "Italian Republic" },
+  "translations": { "rus": { "common": "Италия", "official": "Итальянская Республика" } },
+  "cca2": "IT",
+  "cca3": "ITA",
+  "capital": ["Rome"],
+  "currencies": [{ "code": "EUR", "name": "Euro", "symbol": "€" }],
+  "borders": ["AUT", "FRA", "SMR", "SVN", "CHE", "VAT"],
+  "flag": "https://flagcdn.com/w80/it.png"
+}

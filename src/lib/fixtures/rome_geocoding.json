@@ -1,0 +1,6 @@
+{
+  "results": [
+    { "name": "Rome", "latitude": 41.9028, "longitude": 12.4964, "country_code": "IT", "feature_code": "PPLC", "admin1": "Lazio", "population": 2873494 },
+    { "name": "Rome", "latitude": 33.6813, "longitude": -117.7768, "country_code": "US", "feature_code": "PPLA", "admin1": "California", "population": 40000 }
+  ]
+}

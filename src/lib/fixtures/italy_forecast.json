@@ -1,0 +1,12 @@
+{
+  "latitude": 41.9028,
+  "longitude": 12.4964,
+  "daily": {
+    "time": ["2027-04-10", "2027-04-11", "2027-04-12"],
+    "temperature_2m_max": [18, 20, 22],
+    "temperature_2m_min": [9, 10, 12],
+    "precipitation_probability_max": [10, 60, 30],
+    "sunshine_duration": [14400, 7200, 10800],
+    "wind_speed_10m_max": [12, 8, 15]
+  }
+}
