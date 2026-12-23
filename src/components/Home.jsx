@@ -71,7 +71,7 @@ export default function Home() {
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Например: Италия, Италия, ITA"
           />
-          <div style="max-width: 320px; margin-top: 8px;">
+          <div style={{ maxWidth: 320, marginTop: 8 }}>
             {filtered.map((c) => (
               <button
                 key={c.cca3}
@@ -89,7 +89,7 @@ export default function Home() {
           </div>
           {country && (
             <>
-              <p className="muted" style="margin: 8px 0 4px;">
+              <p className="muted" style={{ margin: '8px 0 4px' }}>
                 Страна: {country.translations?.rus?.common || country.name?.common || country.cca3} ({country.cca3}) &nbsp;
                 <span className="badge">Валюта: {code || '—'}</span>
               </p>

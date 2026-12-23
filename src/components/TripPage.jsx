@@ -22,6 +22,7 @@ export default function TripPage() {
 
   const { country: cca3, start, end, daily } = parsed;
 
+  const [countries, setCountries] = useState([]);
   const [country, setCountry] = useState(null);
   const [trip, setTrip] = useState(null);
   const [tripError, setTripError] = useState(null);
@@ -31,9 +32,10 @@ export default function TripPage() {
     let cancelled = false;
     (async () => {
       try {
-        const countries = await loadCountries();
+        const all = await loadCountries();
         if (cancelled) return;
-        const c = countries.find((x) => x.cca3 === cca3);
+        setCountries(all);
+        const c = all.find((x) => x.cca3 === cca3);
         if (!c) throw new Error('Страна не найдена в справочнике');
         setCountry(c);
         const data = await loadTrip(c, tripDates(start, end));
@@ -74,7 +76,7 @@ export default function TripPage() {
   // маршрут по суле из Казахстана
   let path = null;
   try {
-    path = shortestPath(FROM_CCA3, cca3, /* countries */ []);
+    path = shortestPath(FROM_CCA3, cca3, countries);
   } catch (e) {
     path = null;
   }
@@ -101,7 +103,7 @@ export default function TripPage() {
     <div className="container">
       <header>
         <Link to="/trips">← Мои поездки</Link>
-        <div style="marginLeft: auto;">
+        <div style={{ marginLeft: 'auto' }}>
           <button
             className="secondary"
             onClick={() => {
@@ -122,7 +124,7 @@ export default function TripPage() {
         <div className="row">
           <img className="flag" src={`https://flagcdn.com/w80/${country.cca2.toLowerCase()}.png`} alt="" />
           <div>
-            <h2 style="margin: 0 0 4px 0;">{country.translations?.rus?.common || country.name?.common || country.cca3}</h2>
+            <h2 style={{ margin: '0 0 4px 0' }}>{country.translations?.rus?.common || country.name?.common || country.cca3}</h2>
             <div className="muted">{country.cca3} &nbsp;·&nbsp; {start} → {end} ({dates.length} дн.) &nbsp;·&nbsp; {daily} {code || ''} /день</div>
           </div>
         </div>
@@ -132,11 +134,19 @@ export default function TripPage() {
       <div className="card">
         <h2>Маршрут по суше</h2>
         <p>{routeLabel(path)}</p>
+        {path && path.length > 1 && (
+          <div className="muted">
+            {path.map((c3) => {
+              const cn = countries.find((x) => x.cca3 === c3);
+              return cn ? (cn.translations?.rus?.common || cn.name?.common || c3) : c3;
+            }).join(' → ')}
+          </div>
+        )}
       </div>
 
       {/* Погода */}
       <div className="card">
-        <h2>Погода в столице ({country.capital})</h2>
+        <h2>Погода в столице ({Array.isArray(country.capital) ? country.capital.join(', ') : country.capital})</h2>
         {trip.forecast.error ? (
           <p className="err">Прогноз недоступен: {trip.forecast.error.message}</p>
         ) : (
@@ -146,8 +156,8 @@ export default function TripPage() {
               const fd = dailyForecast[d];
               const score = fd ? dayScore({ temp: fd.tmax, precipProbability: fd.precip, sunshineHours: fd.sun, windSpeed: fd.wind }) : null;
               return (
-                <div key={d} className="card" style="padding: 12px;">
-                  <div style="font-weight: 700;">{d}</div>
+                <div key={d} className="card" style={{ padding: 12 }}>
+                  <div style={{ fontWeight: 700 }}>{d}</div>
                   {isBeyond ? (
                     <p className="muted">Прогноза пока нет (дальше сегодня + 15 дн.)</p>
                   ) : fd ? (
@@ -171,7 +181,7 @@ export default function TripPage() {
         {trip.holidays.error ? (
           <p className="err">Праздники недоступны: {trip.holidays.error.message}</p>
         ) : holidayList.length === 0 ? (
-          <p className="muted">Нет公 holidays в эти даты (или данные отсутствуют).</p>
+          <p className="muted">Праздников в эти даты нет (или данные отсутствуют).</p>
         ) : (
           <ul className="list">
             {holidayList.map((h) => (
@@ -193,11 +203,11 @@ export default function TripPage() {
           <div className="row">
             <div>
               <div className="muted">Всего в локальной валюте</div>
-              <div style="font-size: 20px; font-weight: 700;">{budget.totalLocal} {code}</div>
+              <div style={{ fontSize: 20, fontWeight: 700 }}>{budget.totalLocal} {code}</div>
             </div>
             <div>
               <div className="muted">Всего в тенге (1 ₸ = {code ? (1 / rates[code.toLowerCase()]).toFixed(6) : '—'})</div>
-              <div style="font-size: 20px; font-weight: 700;">{budget.totalKzt} ₸</div>
+              <div style={{ fontSize: 20, fontWeight: 700 }}>{budget.totalKzt} ₸</div>
             </div>
           </div>
         ) : (

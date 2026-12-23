@@ -36,11 +36,17 @@ export function tripDates(start, end) {
 такого нет — первый по алфавиту из всех; валют нет → null. */
 export function currencyOf(country) {
   if (!country || !country.cca2) return null;
-  const cca2 = country.cca2;
-  const raw = country.currencies || [];
-  const codes = raw
-    .map((c) => (typeof c === 'string' ? c : c && c.code))
-    .filter(Boolean);
+  const cca2 = String(country.cca2).toUpperCase();
+  const raw = country.currencies;
+  let codes = [];
+  if (Array.isArray(raw)) {
+    codes = raw
+      .map((c) => (typeof c === 'string' ? c : c && (c.code || c.code2)))
+      .filter(Boolean);
+  } else if (raw && typeof raw === 'object') {
+    codes = Object.keys(raw);
+  }
+  codes = codes.map((c) => String(c).toUpperCase());
   if (codes.length === 0) return null;
   const startsWith = codes.filter((c) => c.startsWith(cca2));
   const pool = startsWith.length ? startsWith : codes;

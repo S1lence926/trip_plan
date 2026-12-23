@@ -66,6 +66,12 @@ describe('currencyOf', () => {
   it('currencies в виде строк', () => {
     expect(currencyOf({ cca2: 'US', currencies: ['USD'] })).toBe('USD');
   });
+  it('currencies — объект (формат world-countries@5.1.0)', () => {
+    expect(currencyOf({ cca2: 'PA', currencies: { PAB: {}, USD: {} } })).toBe('PAB');
+    expect(currencyOf({ cca2: 'PS', currencies: { EGP: {}, ILS: {}, JOD: {} } })).toBe('EGP');
+    expect(currencyOf({ cca2: 'IT', currencies: { EUR: { name: 'Euro' } } })).toBe('EUR');
+    expect(currencyOf({ cca2: 'XX', currencies: {} })).toBeNull();
+  });
 });
 
 describe('toKzt', () => {
@@ -112,7 +118,7 @@ describe('pickCapital', () => {
     ];
     expect(pickCapital(res, 'IT')).toEqual({ name: 'Capital', lat: 41.9, lon: 12.5 });
   });
-  it('PPLC勝ет fallback', () => {
+  it('PPLC побеждает fallback', () => {
     const res = [
       { name: 'City', country_code: 'IT', feature_code: 'PPL', latitude: 2, longitude: 2 },
       { name: 'Capital', country_code: 'IT', feature_code: 'PPLC', latitude: 3, longitude: 3 },

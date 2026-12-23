@@ -11,7 +11,7 @@ import { pickCapital } from '../lib/trip.js';
 const idle = () => ({ data: null, error: null, loading: false });
 
 export async function loadTrip(country, dates) {
-  const capital = country.capital || '';
+  const capital = Array.isArray(country.capital) ? country.capital[0] || '' : country.capital || '';
   const cca2 = country.cca2;
   const year = dates.length ? dates[0].slice(0, 4) : new Date().toISOString().slice(0, 4);
 

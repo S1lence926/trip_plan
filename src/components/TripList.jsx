@@ -41,17 +41,17 @@ export default function TripList() {
             return (
               <li key={t.id}>
                 <div>
-                  <div style="font-weight: 700;">
+                  <div style={{ fontWeight: 700 }}>
                     <Link to={`/trip?${tripLink(t)}`}>{t.country}</Link>
                   </div>
                   <div className="muted">
                     {t.start} → {t.end} &nbsp;·&nbsp; {days} дн. &nbsp;·&nbsp; {t.daily} в день
                   </div>
                 </div>
-                <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+                <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
                   {editing ? (
                     <>
-                      <input value={editDaily} onChange={(e) => setEditDaily(e.target.value)} style="width: 110px;" />
+                      <input value={editDaily} onChange={(e) => setEditDaily(e.target.value)} style={{ width: 110 }} />
                       <button type="button" onClick={() => handleSaveDaily(t.id)}>Сохранить</button>
                       <button type="button" className="ghost" onClick={() => setEditId(null)}>Отмена</button>
                     </>
