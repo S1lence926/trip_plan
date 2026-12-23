@@ -191,8 +191,8 @@ describe('routeLabel', () => {
     expect(routeLabel(['ITA'])).toBe('Вы уже здесь');
   });
   it('путь по суше', () => {
-    expect(routeLabel(['KAZ', 'RUS', 'POL', 'DEU', 'FRA'])).toBe('По суле: 4 границы');
-    expect(routeLabel(['KAZ', 'RUS'])).toBe('По суле: 1 граница');
+    expect(routeLabel(['KAZ', 'RUS', 'POL', 'DEU', 'FRA'])).toBe('По суше: 4 границы');
+    expect(routeLabel(['KAZ', 'RUS'])).toBe('По суше: 1 граница');
   });
 });
 

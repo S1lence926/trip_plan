@@ -148,7 +148,7 @@ export default function TripPage() {
       <div className="card">
         <h2>Погода в столице ({Array.isArray(country.capital) ? country.capital.join(', ') : country.capital})</h2>
         {trip.forecast.error ? (
-          <p className="err">Прогноз недоступен: {trip.forecast.error.message}</p>
+          <p className="err">{trip.forecast.error.message}</p>
         ) : (
           <div className="grid">
             {dates.map((d) => {
@@ -179,7 +179,7 @@ export default function TripPage() {
       <div className="card">
         <h2>Праздники в поездке ({country.cca3})</h2>
         {trip.holidays.error ? (
-          <p className="err">Праздники недоступны: {trip.holidays.error.message}</p>
+          <p className="err">{trip.holidays.error.message}</p>
         ) : holidayList.length === 0 ? (
           <p className="muted">Праздников в эти даты нет (или данные отсутствуют).</p>
         ) : (
