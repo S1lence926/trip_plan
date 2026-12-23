@@ -15,7 +15,7 @@
 - `src/lib/trip.js` — чистый контракт раздела 6 (`tripDates`, `currencyOf`, `toKzt`, `tripBudget`, `pickCapital`, `holidaysInTrip`, `splitByForecast`, `pluralRu`, `routeLabel`, `tripsReducer`, `encodeTrip`/`decodeTrip`).
 - `src/lib/borders.js` — граф стран + `shortestPath` (перенесено из МП7).
 - `src/lib/weekend.js` — `dayScore` / `weatherLabel` (перенесено из МП8).
-- Тесты: `npx vitest` — 65 тестов зелёных (включая свои тесты на `trip.js`, `borders.js`, `weekend.js`).
+- Тесты: `npx vitest` — 66 тестов зелёных (включая свои тесты на `trip.js`, `borders.js`, `weekend.js`).
 
 ## API (5 источников, каждый с своим кешем и отдельными ошибками)
 1. Страны — `world-countries@5.1.0/countries.json` (1 раз за сессию)
@@ -47,5 +47,7 @@ npm run build      # сборка под Vercel
 ## Деплой
 Сборка разворачивается на Vercel (`vercel.json` — SPA rewrite на `index.html`, чтобы `/trip?c=…` не давал 404 при обновлении).
 
-Ссылка на репозиторий: (заполняется при пуше)
-Ссылка на сайт (Vercel): (заполняется после деплоя)
+Ссылка на репозиторий: https://github.com/S1lence926/trip_plan
+Ссылка на сайт (Vercel): https://trip-plan-swart-delta.vercel.app
+
+Production-ветка в Vercel: `main` (SPA rewrite из `vercel.json`).
